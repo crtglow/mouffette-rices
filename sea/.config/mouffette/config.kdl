@@ -1,0 +1,217 @@
+sloppy-focus               #true
+bypass-surface-visibility  #false
+log-level                  "error"  // "silent", "error", "info", "debug"
+
+// tilling Layout
+layout                     "i3"   // "i3", "master", "center", "dwindle"
+mfact                      0.55   // for master/center
+new-is-master              #true // #false keeps the first window as master
+
+// tearing
+// 0 = off (default)
+// 1 = only tear when an app asks for it (tearing-control-v1)
+// 2 = tear for the focused exclusive-fullscreen app even if it didn't ask (works for X11 games via xwayland-satellite)
+tearing 0
+
+// magnet snapping for interactively moved floating windows.
+magnet-snap-enabled  #true
+magnet-snap-distance 12     // activation distance in pixels
+magnet-snap-gap      5      // space between snapped windows
+
+appearance {
+    // inner border
+    inner-border-px    2
+    inner-border-color "#5c6a6e"
+    inner-focus-color  "#97a5a9"
+    inner-urgent-color "#ff0000"
+    // outer border
+    outer-border-px    2
+    outer-border-color "#12191e"
+    outer-focus-color  "#2c4c56"
+    outer-urgent-color "#44270a"
+    // gaps
+    gaps        12
+    smart-gaps  #false
+    // rootcol
+    root-color   "#12191e"
+    fullscreen-bg "#000000"
+    // opacity
+    inactive-opacity 1.0
+    active-opacity   1.0
+    // spawnselect rubber-band box (see "spawn-select" below)
+    select-color        "#222222"   // fill
+    select-border-color "#ffffff"
+    select-border-px    2
+}
+
+input {
+    // XCursor theme and base size. Leave "cursor-theme" if u want the default.
+    cursor-theme            "phinger-cursors-dark"
+    cursor-size             24
+    repeat-rate             50
+    repeat-delay            225
+    tap-to-click            #true
+    tap-and-drag            #true
+    drag-lock               #true
+    natural-scrolling       #false
+    disable-while-typing    #true
+    scroll-method           "2fg"          // "2fg", "edge", "button"
+    click-method            "button_areas" // "button_areas", "clickfinger"
+    accel-profile           "flat"     // "adaptive", "flat"
+    accel-speed             0.0
+    layout                  "us"           // "us", "de", "de,us", ...
+//  variant                 "nodeadkeys"
+//  options                 "grp:alt_shift_toggle"
+}
+
+// window swallowing
+swallow {
+    enabled   #true
+    border-px 4
+}
+
+// Terminals swallow=#true enables the swallow patch
+rule app-id="foot"                  swallow=#true
+// rule app-id="mouffette-select"      swallow=#true
+
+// monitor configuration example (transform = rotation of the monitor)
+// monitor name="DP-1" mode="2560x1440@240.001" scale=1.0 layout="floating" x=-1 y=-1
+// monitor name="HDMI-A-1" mode="1920x1080" transform=1 scale=1.0 layout="floating" x=-1080 y=-1
+
+// monitor rules
+monitor scale=1.0 layout="floating" x=-1 y=-1
+
+// autostart
+// autostart "wtv app you want"
+// autostart "dbus-update-activation-environment --all" (this is redundant but can fix some screensharing issues)
+
+// rounded corners and drop shadows (scenefx)
+eyecandy {
+    corner-radius               8       // 0 = square corners
+    corner-radius-only-floating #false  
+    shadow                      #true
+    shadow-only-floating        #false  // no shadow on tiled windows
+    shadow-color                "#00000070"
+    shadow-focus-color          "#000000a0"
+    shadow-blur                 20      // blur radius
+    shadow-focus-blur           30
+    shadow-fade-ms              150     // fade between shadow & shadow-focus, 0 = instant obv
+    // shadow-ignore "mouffette-select" "some-app-id"
+}
+
+// infinite canvas 
+canvas {
+    enabled         #true
+    clip-to-monitor #true   // windows hanging off a monitor don't show up on its neighbour
+    pinned-on-top   #true   // pinwindow'd windows are raised above the rest
+}
+
+// X11 support via xwayland-satellite (>= 0.7 must be in $PATH),
+// Restart Mouffette to apply changes.
+xwayland-satellite {
+    off  #false
+    path "xwayland-satellite"
+}
+
+// Compositor-rendered wallpaper.
+wallpaper {
+    path             "/home/YOURUSER/Pictures/Wallpapers/Northeaster_by_Winslow_Homer_1895.jpg"
+    mode             0       // 0 = static, 1 = follow the canvas
+    wallpaper-zoom   1.5     // fixed image zoom: 1 = fitted size, up to 100x
+    pan-factor       0.5     // 0 = stationary, 1 = follow canvas pan exactly
+    edge             #true   // cover and clamp at image edges
+    fit              0       // static mode: 0 = cover, 1 = contain, 2 = stretch
+    background-color "#222222"
+}
+
+// keybind: properties mods, key, action; extra positional arguments are the action args
+bind mods="logo" key="t" action="spawn" "foot"
+bind mods="logo" key="r" action="spawn" "rofi" "-show" "drun"
+bind mods="logo" key="q" action="killclient"
+
+bind mods="logo" key="space" action="togglefloating"
+
+bind mods="logo" key="f" action="fullscreen"
+bind mods="logo+shift" key="f" action="fullscreenexclusive"
+bind mods="logo" key="g" action="togglegaps"
+bind mods="logo+shift" key="g" action="togglemagnetsnap"
+
+bind mods="logo" key="Tab" action="view"
+bind mods="logo" key="0" action="view" "all"
+
+bind mods="logo" key="comma" action="focusmon" "left"
+bind mods="logo" key="period" action="focusmon" "right"
+
+bind mods="logo+shift" key="less" action="tagmon" "left"
+bind mods="logo+shift" key="greater" action="tagmon" "right"
+
+bind mods="logo+shift" key="e" action="quit"
+
+// workspace
+bind mods="logo" key="1" action="view" "1"
+bind mods="logo+shift" key="1" action="tag" "1"
+
+bind mods="logo" key="2" action="view" "2"
+bind mods="logo+shift" key="2" action="tag" "2"
+
+bind mods="logo" key="3" action="view" "4"
+bind mods="logo+shift" key="3" action="tag" "4"
+
+bind mods="logo" key="4" action="view" "8"
+bind mods="logo+shift" key="4" action="tag" "8"
+
+bind mods="logo" key="5" action="view" "16"
+bind mods="logo+shift" key="5" action="tag" "16"
+
+bind mods="logo" key="6" action="view" "32"
+bind mods="logo+shift" key="6" action="tag" "32"
+
+bind mods="logo" key="7" action="view" "64"
+bind mods="logo+shift" key="7" action="tag" "64"
+
+bind mods="logo" key="8" action="view" "128"
+bind mods="logo+shift" key="8" action="tag" "128"
+
+bind mods="logo" key="9" action="view" "256"
+bind mods="logo+shift" key="9" action="tag" "256"
+
+// layout switcher
+bind mods="logo" key="i" action="setlayout" "toggle"    // flip the layout mode floating to tile
+bind mods="logo" key="e" action="layout" "toggle"       // flip the focused container splith to splitv (from sway)
+
+// navigation master/center
+bind mods="logo" key="h" action="mfact"
+bind mods="logo" key="j" action="focusstack"
+bind mods="logo" key="k" action="focusstack"
+bind mods="logo" key="l" action="mfact"
+
+// navigation dwindle/i3/canvas
+bind mods="logo" key="h" action="left"
+bind mods="logo" key="j" action="down"
+bind mods="logo" key="u" action="up"
+bind mods="logo" key="k" action="right"
+
+bind mods="logo+shift" key="h" action="movewin"   "left"  40
+bind mods="logo+shift" key="k" action="movewin"   "right" 40
+bind mods="logo+shift" key="u" action="movewin"   "up"    40
+bind mods="logo+shift" key="j" action="movewin"   "down"  40
+
+bind mods="logo+shift" key="r" action="homecanvas"     
+bind mods="logo+alt" key="c" action="centerwindow"    
+bind mods="logo+alt" key="m" action="pinwindow"      
+
+mousebind mods="logo" button="left" action="moveresize" "move"
+mousebind mods="logo" button="right" action="moveresize" "resize"
+mousebind mods="logo+alt" button="left" action="movecanvasmouse"
+mousebind mods="" button="left" action="movecanvasmouse" "root"
+
+// dragspawn
+mousebind mods="logo" button="middle" action="spawnselect"
+spawn-select app-id="mouffette-select" min-size=32 "foot" "--app-id=mouffette-select"
+
+autostart "waybar"
+autostart "foot -W 22x8 -e /home/YOURUSER/.local/bin/cal-widget"
+
+bind mods="" key="Print" action="spawn" "sh" "-c" "grim ~/Pictures/shot-$(date +%Y%m%d-%H%M%S).png"
+bind mods="logo" key="p" action="spawn" "sh" "-c" "grim ~/Pictures/shot-$(date +%Y%m%d-%H%M%S).png"
+bind mods="logo+shift" key="p" action="spawn" "sh" "-c" "grim -g \"$(slurp)\" ~/Pictures/shot-$(date +%Y%m%d-%H%M%S).png"

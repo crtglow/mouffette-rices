@@ -1,0 +1,9 @@
+{
+  "position": "bottom",
+  "height": 28,
+  "margin-bottom": 8,
+  "modules-center": ["dwl/tags", "pulseaudio", "battery", "clock"],
+  "pulseaudio": { "format": "vol {volume}", "format-muted": "vol mute" },
+  "battery": { "format": "bat {capacity}" },
+  "clock": { "format": "{:%H:%M}" }
+}

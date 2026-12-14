@@ -1,0 +1,37 @@
+* {
+    bg:     #12191E;
+    fg:     #C3CFD5;
+    bord:   #5C6A6E;
+    accent: #97A5A9;
+    dim:    #2C4C56;
+
+    font: "JetBrains Mono 12";
+    background-color: transparent;
+    text-color: @fg;
+}
+
+window {
+    background-color: @bg;
+    border: 2px;
+    border-color: @bord;
+    width: 420px;
+    padding: 12px;
+}
+
+mainbox { children: [ inputbar, listview ]; spacing: 10px; }
+
+inputbar {
+    children: [ prompt, entry ];
+    spacing: 8px;
+    padding: 6px 8px;
+    border: 0 0 1px 0;
+    border-color: @bord;
+}
+
+prompt { text-color: @accent; }
+entry  { placeholder: "run"; placeholder-color: @dim; }
+
+listview { lines: 8; scrollbar: false; spacing: 2px; }
+
+element { padding: 5px 8px; }
+element selected.normal { background-color: @accent; text-color: @bg; }

@@ -1,0 +1,25 @@
+* {
+  font-family: "JetBrains Mono";
+  font-size: 13px;
+  border: none;
+  border-radius: 0;
+  min-height: 0;
+}
+
+window#waybar { background: transparent; }
+
+.modules-center {
+  background: #12191E;
+  color: #C3CFD5;
+  border: 2px solid #5C6A6E;
+}
+
+#pulseaudio, #battery, #clock {
+  padding: 0 12px;
+  border-left: 1px solid #5C6A6E;
+}
+
+#tags button { padding: 0 6px; background: transparent; color: #C3CFD5; }
+#tags button.empty { opacity: 0.4; }
+#tags button.focused { background: #97A5A9; color: #12191E; opacity: 1; }
+#tags button.urgent { color: #ff6b6b; }

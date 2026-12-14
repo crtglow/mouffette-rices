@@ -1,0 +1,31 @@
+{
+  // colours are terminal palette numbers (34 = accent), so they follow your wallpaper
+  "logo": {
+    "type": "kitty",
+    "source": "~/.config/quickshell/hyprshell/assets/avatar.jpg",
+    "width": 30,
+    "padding": { "top": 2, "left": 1, "right": 3 }
+  },
+  "display": {
+    "separator": "",
+    "key": { "width": 12 },
+    "color": { "keys": "34" }
+  },
+  "modules": [
+    "break",
+    { "type": "custom", "format": "{#90}┌─ {#1;34}SYSTEM{#0;90} ─────────────────────────{#}" },
+    { "type": "os",       "key": "{#90}│ {#34}os",     "format": "{pretty-name}" },
+    { "type": "kernel",   "key": "{#90}│ {#34}kernel", "format": "{release}" },
+    { "type": "wm",       "key": "{#90}│ {#34}wm" },
+    { "type": "terminal", "key": "{#90}│ {#34}term" },
+    { "type": "shell",    "key": "{#90}│ {#34}shell" },
+    { "type": "packages", "key": "{#90}│ {#34}pkgs" },
+    { "type": "custom", "format": "{#90}├─ {#1;34}MACHINE{#0;90} ────────────────────────{#}" },
+    { "type": "cpu",    "key": "{#90}│ {#34}cpu",  "format": "{name}" },
+    { "type": "memory", "key": "{#90}│ {#34}ram" },
+    { "type": "disk",   "key": "{#90}│ {#34}disk", "folders": "/" },
+    { "type": "uptime", "key": "{#90}│ {#34}up" },
+    { "type": "custom", "format": "{#90}└──────────────────────────────────{#}" },
+    { "type": "custom", "format": "  {#40}   {#41}   {#42}   {#43}   {#44}   {#45}   {#46}   {#47}   {#}" }
+  ]
+}

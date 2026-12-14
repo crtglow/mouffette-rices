@@ -1,0 +1,4 @@
+*.before-*
+*.bak
+*.backup
+__pycache__/

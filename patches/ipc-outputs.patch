@@ -1,0 +1,99 @@
+diff --git a/src/mouffette.c b/src/mouffette.c
+index a7c5829..41e9780 100644
+--- a/src/mouffette.c
++++ b/src/mouffette.c
+@@ -733,6 +733,7 @@ void printstatus(void);
+ 
+ static struct wl_global *ipc_global = NULL;
+ static struct wl_list ipc_managers;
++static struct wl_list ipc_outputs;
+ 
+ typedef struct {
+ 	struct wl_resource     *resource;
+@@ -756,26 +757,13 @@ typedef struct {
+ 	int                     sent;
+ } IpcOutput;
+ 
+-static IpcOutput *
+-ipc_output_for_mon(IpcManager *mgr, Monitor *m)
+-{
+-	IpcOutput *o;
+-	wl_list_for_each(o, &mgr->outputs, link)
+-		if (o->mon == m)
+-			return o;
+-	return NULL;
+-}
+-
+ static void
+ ipc_forget_mon(Monitor *m)
+ {
+-	IpcManager *mgr;
+ 	IpcOutput *o;
+-
+-	wl_list_for_each(mgr, &ipc_managers, link)
+-		wl_list_for_each(o, &mgr->outputs, link)
+-			if (o->mon == m)
+-				o->mon = NULL;
++	wl_list_for_each(o, &ipc_outputs, link)
++		if (o->mon == m)
++			o->mon = NULL;
+ }
+ 
+ static void
+@@ -878,18 +866,16 @@ ipc_send_output_state(IpcOutput *ipc_out)
+ static void
+ ipc_printstatus(void)
+ {
+-	IpcManager *mgr;
+ 	Monitor *m;
+ 
+ 	wl_list_for_each(m, &mons, link) {
+ 		IpcSnap s;
+ 		Client *c = NULL;
+ 		int filled = 0;
++		IpcOutput *out;
+ 
+-		wl_list_for_each(mgr, &ipc_managers, link) {
+-			IpcOutput *out = ipc_output_for_mon(mgr, m);
+-
+-			if (!out)
++		wl_list_for_each(out, &ipc_outputs, link) {
++			if (out->mon!=m)
+ 				continue;
+ 			if (!filled) {
+ 				ipc_snap_fill(m, &s, &c);
+@@ -988,7 +974,6 @@ static void
+ ipc_manager_handle_get_output(struct wl_client *client, struct wl_resource *resource,
+ 		uint32_t id, struct wl_resource *output_resource)
+ {
+-	IpcManager *mgr = wl_resource_get_user_data(resource);
+ 	struct wlr_output *wlr_out = wlr_output_from_resource(output_resource);
+ 	Monitor *m = (wlr_out && wlr_out->data) ? wlr_out->data : NULL;
+ 
+@@ -1003,7 +988,7 @@ ipc_manager_handle_get_output(struct wl_client *client, struct wl_resource *reso
+ 	}
+ 	wl_resource_set_implementation(out->resource, &ipc_output_impl,
+ 			out, ipc_output_destroy);
+-	wl_list_insert(&mgr->outputs, &out->link);
++	wl_list_insert(&ipc_outputs, &out->link);
+ 
+ 	if (m)
+ 		ipc_send_output_state(out);
+@@ -1018,9 +1003,6 @@ static void
+ ipc_manager_destroy(struct wl_resource *resource)
+ {
+ 	IpcManager *mgr = wl_resource_get_user_data(resource);
+-	IpcOutput *out, *tmp;
+-	wl_list_for_each_safe(out, tmp, &mgr->outputs, link)
+-		wl_resource_destroy(out->resource);
+ 	wl_list_remove(&mgr->link);
+ 	free(mgr);
+ }
+@@ -1050,6 +1032,7 @@ static void
+ ipc_init(void)
+ {
+ 	wl_list_init(&ipc_managers);
++	wl_list_init(&ipc_outputs);
+ 	ipc_global = wl_global_create(dpy, &zdwl_ipc_manager_v2_interface,
+ 			2, NULL, ipc_bind);
+ }
