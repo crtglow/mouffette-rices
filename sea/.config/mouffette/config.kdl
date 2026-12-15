@@ -154,26 +154,26 @@ bind mods="logo+shift" key="1" action="tag" "1"
 bind mods="logo" key="2" action="view" "2"
 bind mods="logo+shift" key="2" action="tag" "2"
 
-bind mods="logo" key="3" action="view" "4"
-bind mods="logo+shift" key="3" action="tag" "4"
+bind mods="logo" key="3" action="view" "3"
+bind mods="logo+shift" key="3" action="tag" "3"
 
-bind mods="logo" key="4" action="view" "8"
-bind mods="logo+shift" key="4" action="tag" "8"
+bind mods="logo" key="4" action="view" "4"
+bind mods="logo+shift" key="4" action="tag" "4"
 
-bind mods="logo" key="5" action="view" "16"
-bind mods="logo+shift" key="5" action="tag" "16"
+bind mods="logo" key="5" action="view" "5"
+bind mods="logo+shift" key="5" action="tag" "5"
 
-bind mods="logo" key="6" action="view" "32"
-bind mods="logo+shift" key="6" action="tag" "32"
+bind mods="logo" key="6" action="view" "6"
+bind mods="logo+shift" key="6" action="tag" "6"
 
-bind mods="logo" key="7" action="view" "64"
-bind mods="logo+shift" key="7" action="tag" "64"
+bind mods="logo" key="7" action="view" "7"
+bind mods="logo+shift" key="7" action="tag" "7"
 
-bind mods="logo" key="8" action="view" "128"
-bind mods="logo+shift" key="8" action="tag" "128"
+bind mods="logo" key="8" action="view" "8"
+bind mods="logo+shift" key="8" action="tag" "8"
 
-bind mods="logo" key="9" action="view" "256"
-bind mods="logo+shift" key="9" action="tag" "256"
+bind mods="logo" key="9" action="view" "9"
+bind mods="logo+shift" key="9" action="tag" "9"
 
 // layout switcher
 bind mods="logo" key="i" action="setlayout" "toggle"    // flip the layout mode floating to tile
