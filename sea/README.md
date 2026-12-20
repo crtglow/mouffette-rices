@@ -2,7 +2,7 @@
 
 ![sea](screenshot.png)
 
-mouffette rice based on winslow homer's *"Northeaster"* (1895) & *"The Sea Is a Good Place to Think of the Future"* by Los Campesinos!. the colors all come from the painting, and the windows are just floating terminals snapped together by hand (lyrics in `less`, `cmus`, `cava`, `fastfetch`, `tty-clock` and `cal`).
+mouffette rice based on Winslow Homer's *"Northeaster"* (1895) & *"The Sea Is a Good Place to Think of the Future"* by Los Campesinos!. the colors all come from the painting, and the windows are just floating terminals snapped together by hand (lyrics in `less`, `cmus`, `cava`, `fastfetch`, `tty-clock` and `cal`).
 
 ## details
 
